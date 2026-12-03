@@ -1,0 +1,7 @@
+{
+  "version": 2,
+  "start": "PORT=4173 node server.js",
+  "port": 4173,
+  "install": [],
+  "services": []
+}

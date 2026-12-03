@@ -5,9 +5,13 @@ function formatUsers(users) {
 }
 
 async function getUsers() {
-  const r = await fetch(`${API}/users`);
-  if (!r.ok) throw new Error(`API error ${r.status}`);
-  return r.json();
+  try {
+    const response = await fetch(`${API}/users`);
+    if (!response.ok) throw new Error('Users API request failed');
+    return await response.json();
+  } catch {
+    throw new Error('Users are unavailable. Try again later.');
+  }
 }
 
 module.exports = { formatUsers, getUsers };
