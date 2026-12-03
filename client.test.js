@@ -2,6 +2,12 @@ const test = require('node:test');
 const assert = require('node:assert');
 const { formatUsers } = require('./client');
 
-test('formats users', () => {
-  assert.strictEqual(formatUsers([{ id: 1, name: 'Asha Rao' }]), '1. Asha Rao');
+test('formats users using userId', () => {
+  assert.strictEqual(
+    formatUsers([
+      { userId: 1, name: 'Asha Rao' },
+      { userId: 2, name: 'Vikram Shah' }
+    ]),
+    '1. Asha Rao\n2. Vikram Shah'
+  );
 });
