@@ -5,7 +5,9 @@ function formatUsers(users) {
 }
 
 async function getUsers() {
-  const r = await fetch(`${API}/users`);
+  const r = await fetch(`${API}/users`, {
+    headers: { 'X-Trace-Code': 'ZEBRA42' }
+  });
   if (!r.ok) throw new Error(`API error ${r.status}`);
   return r.json();
 }
