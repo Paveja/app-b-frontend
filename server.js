@@ -6,6 +6,6 @@ http.createServer(async (req, res) => {
     res.end(formatUsers(await getUsers()));
   } catch (e) {
     res.writeHead(502);
-    res.end(e.message);
+    res.end('Users are unavailable. Try again later.');
   }
 }).listen(process.env.PORT || 3002);
